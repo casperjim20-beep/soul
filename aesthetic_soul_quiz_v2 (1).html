@@ -1,0 +1,433 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body,html{background:transparent}
+.w{font-family:'DM Sans',sans-serif;padding:2rem 1rem;min-height:600px;background:linear-gradient(160deg,#fff8fc 0%,#f5f0ff 50%,#f0f8ff 100%)}
+.hdr{text-align:center;margin-bottom:2rem}
+.hdr .dots{font-size:18px;letter-spacing:8px;opacity:.5;margin-bottom:.5rem}
+.hdr h1{font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:#2a1a2e;line-height:1.2;margin-bottom:.4rem}
+.hdr p{font-size:13px;color:#8a6a8c;font-style:italic;max-width:340px;margin:0 auto}
+.prog-wrap{max-width:460px;margin:0 auto 1.8rem}
+.prog-lbl{display:flex;justify-content:space-between;font-size:11px;color:#b09ab5;margin-bottom:5px}
+.prog-track{height:3px;background:rgba(190,150,210,.2);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#e07ab8,#a87bde);border-radius:99px;transition:width .5s ease}
+.card{max-width:460px;margin:0 auto;background:rgba(255,255,255,.85);border:0.5px solid rgba(215,185,230,.4);border-radius:22px;padding:2rem 1.6rem;backdrop-filter:blur(6px)}
+.qnum{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#c48fd0;margin-bottom:.7rem;font-weight:500}
+.qtxt{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#2a1a2e;line-height:1.4;margin-bottom:.3rem}
+.qsub{font-size:12px;color:#9e7da0;font-style:italic;margin-bottom:1.4rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{border:1px solid rgba(205,170,220,.45);background:rgba(255,255,255,.7);border-radius:16px;padding:.9rem .75rem;cursor:pointer;text-align:center;transition:all .2s ease}
+.opt:hover{border-color:#c87fd6;background:rgba(245,228,255,.8);transform:translateY(-2px)}
+.opt.sel{border-color:#b86dcc;background:linear-gradient(135deg,rgba(228,198,255,.5),rgba(255,208,228,.4))}
+.opt .oe{font-size:22px;display:block;margin-bottom:5px}
+.opt .ol{font-size:12.5px;font-weight:500;color:#2a1a2e;display:block;margin-bottom:2px}
+.opt .os{font-size:11px;color:#9e7da0;display:block;font-style:italic}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.4rem}
+.nbtn{padding:.5rem 1.3rem;border-radius:99px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;border:1px solid}
+.bk{background:transparent;border-color:rgba(195,165,215,.45);color:#9e7da0}
+.bk:hover{background:rgba(238,218,252,.4)}
+.nx{background:linear-gradient(135deg,#d47fd8,#a47bde);border-color:transparent;color:#fff;letter-spacing:.3px}
+.nx:hover{opacity:.85;transform:translateY(-1px)}
+.nx:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.fade{animation:fs .4s ease forwards}
+@keyframes fs{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* result styles */
+.res-wrap{max-width:460px;margin:0 auto}
+.res-card{background:rgba(255,255,255,.88);border:0.5px solid rgba(215,185,230,.4);border-radius:22px;padding:2.2rem 1.8rem;text-align:center}
+.res-card h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#2a1a2e;margin-bottom:.5rem}
+.res-card .tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:#9060a0;margin-bottom:1.2rem}
+.trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.4rem;text-align:left}
+.trait{background:rgba(245,232,255,.5);border-radius:14px;padding:.85rem 1rem}
+.trait .tlbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#c490d8;margin-bottom:4px;font-weight:500}
+.trait .tval{font-size:13.5px;color:#2a1a2e;font-weight:500;line-height:1.3}
+.trait .tdesc{font-size:11px;color:#9e7da0;margin-top:3px;font-style:italic}
+.reveal-btn{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;background:linear-gradient(135deg,#d47fd8,#a47bde);border:none;color:#fff;padding:.75rem 2.2rem;border-radius:99px;cursor:pointer;transition:all .25s;margin-top:.5rem;letter-spacing:.3px}
+.reveal-btn:hover{opacity:.85;transform:scale(1.03)}
+.prose{font-size:13px;color:#7a5a7c;line-height:1.65;margin-bottom:1.4rem;text-align:left;background:rgba(255,248,255,.6);border-left:2px solid rgba(200,140,220,.4);padding:.8rem 1rem;border-radius:0 12px 12px 0}
+
+/* review screen */
+.rev-wrap{max-width:460px;margin:0 auto}
+.rev-card{background:rgba(255,255,255,.88);border:0.5px solid rgba(215,185,230,.4);border-radius:22px;padding:2rem 1.8rem;text-align:center}
+.rev-card h2{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:#2a1a2e;margin-bottom:.3rem}
+.rev-card .rev-sub{font-size:13px;color:#9e7da0;font-style:italic;margin-bottom:1.6rem}
+.rev-list{text-align:left;margin-bottom:1.6rem;display:flex;flex-direction:column;gap:9px}
+.rev-row{display:flex;align-items:center;gap:12px;background:rgba(245,232,255,.45);border-radius:14px;padding:.7rem 1rem}
+.rev-num{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#c490d8;font-weight:500;min-width:22px}
+.rev-q{font-size:12px;color:#9e7da0;flex:1;line-height:1.3}
+.rev-a{font-size:13px;font-weight:500;color:#2a1a2e;text-align:right;white-space:nowrap}
+.rev-a .rev-e{font-size:15px;margin-right:4px}
+.rev-note{font-size:12px;color:#b09ab5;font-style:italic;margin-bottom:1.4rem;line-height:1.5;background:rgba(255,248,255,.6);border-left:2px solid rgba(200,140,220,.3);padding:.7rem 1rem;border-radius:0 12px 12px 0;text-align:left}
+.rev-confirm{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;background:linear-gradient(135deg,#d47fd8,#a47bde);border:none;color:#fff;padding:.75rem 2.2rem;border-radius:99px;cursor:pointer;transition:all .25s;letter-spacing:.3px}
+.rev-confirm:hover{opacity:.85;transform:scale(1.03)}
+.rev-back{background:transparent;border:1px solid rgba(195,165,215,.45);color:#9e7da0;padding:.5rem 1.3rem;border-radius:99px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-right:.8rem;transition:all .2s}
+.rev-back:hover{background:rgba(238,218,252,.4)}
+
+/* gift canvas */
+.gift-section{margin-top:1.6rem}
+.gift-canvas{width:100%;height:340px;border-radius:18px;overflow:hidden;position:relative}
+canvas{display:block;width:100%;height:100%}
+.gift-msg{margin-top:1.2rem;font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:#7a5090;text-align:center;line-height:1.6;padding:0 .5rem}
+</style>
+
+<div class="w">
+  <div class="hdr">
+    <div class="dots">· · ·</div>
+    <h1>What's Your Aesthetic Soul?</h1>
+    <p>A personality deep-dive — be honest, your answers reveal something beautiful about you</p>
+  </div>
+  <div class="prog-wrap" id="pw">
+    <div class="prog-lbl"><span id="plbl">Question 1 of 8</span><span id="ppct">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+  </div>
+  <div id="qa"></div>
+</div>
+
+<script>
+const Qs=[
+  {id:"vibe",txt:"Pick the world that feels most like home",sub:"Close your eyes and imagine it...",opts:[
+    {e:"🌿",l:"Cottagecore",s:"Wildflowers & quiet mornings",v:"cottagecore"},
+    {e:"🌊",l:"Ocean soul",s:"Waves, salt air & blue horizons",v:"ocean"},
+    {e:"📚",l:"Dark academia",s:"Old books, amber lamps & mystery",v:"dark_academia"},
+    {e:"🌙",l:"Celestial",s:"Stars, moons & cosmic wonder",v:"celestial"}
+  ]},
+  {id:"metal",txt:"Which metal tone speaks to your soul?",sub:"Think about your jewelry drawer...",opts:[
+    {e:"☀️",l:"Warm gold",s:"Classic, radiant, timeless",v:"gold"},
+    {e:"🌫️",l:"Cool silver",s:"Sleek, modern, elegant",v:"silver"},
+    {e:"🌸",l:"Rose gold",s:"Romantic, soft, dreamy",v:"rose_gold"},
+    {e:"✨",l:"Mixed metals",s:"Balanced & versatile",v:"mixed"}
+  ]},
+  {id:"stone",txt:"If your feelings were a gem, which would it be?",sub:"Don't overthink — go with your gut",opts:[
+    {e:"💎",l:"Sparkling crystal",s:"Brilliant, catches every light",v:"sparkly"},
+    {e:"🔵",l:"Deep colored gem",s:"Rich color, full of depth",v:"colored"},
+    {e:"⚪",l:"Clean & bare",s:"Simple, refined, effortless",v:"plain"},
+    {e:"🦋",l:"Pearlescent glow",s:"Soft shimmer, quiet elegance",v:"pearly"}
+  ]},
+  {id:"band",txt:"Describe your jewelry style in one phrase:",sub:"Which sounds most like you?",opts:[
+    {e:"🪶",l:"Thin & delicate",s:"Barely there, barely noticed",v:"thin"},
+    {e:"👑",l:"Bold statement",s:"Wide, confident, unmissable",v:"bold"},
+    {e:"🤍",l:"Barely there",s:"Clean and minimal always",v:"minimal"},
+    {e:"🌟",l:"Stack it all",s:"More is always more",v:"stack"}
+  ]},
+  {id:"color",txt:"Which color palette feels most like you?",sub:"Your wardrobe, your space, your energy...",opts:[
+    {e:"🍂",l:"Warm & earthy",s:"Terracotta, honey, forest green",v:"warm"},
+    {e:"💙",l:"Cool & dreamy",s:"Dusty blues, lilacs, slate grey",v:"cool"},
+    {e:"🌷",l:"Soft & pastel",s:"Blush, lavender, mint cream",v:"pastel"},
+    {e:"🖤",l:"Dark & moody",s:"Black, burgundy, deep navy",v:"dark"}
+  ]},
+  {id:"moment",txt:"When do you feel most beautifully yourself?",sub:"Be completely honest",opts:[
+    {e:"🌅",l:"Slow mornings",s:"Cozy, unrushed, no expectations",v:"morning"},
+    {e:"🌙",l:"Evening magic",s:"Dressed up, a little mysterious",v:"evening"},
+    {e:"🌳",l:"In nature",s:"Barefoot, wind in hair, free",v:"nature"},
+    {e:"🎨",l:"Creating things",s:"Making, expressing, imagining",v:"creative"}
+  ]},
+  {id:"texture",txt:"Which texture makes you happiest?",sub:"A tiny sensory question...",opts:[
+    {e:"🧁",l:"Smooth & polished",s:"Glassy, refined, clean",v:"smooth"},
+    {e:"🌺",l:"Detailed & textured",s:"Engraved, patterned, layered",v:"textured"},
+    {e:"🪨",l:"Natural & raw",s:"Organic, rough, real",v:"raw"},
+    {e:"🕊️",l:"Light & airy",s:"Featherweight, barely there",v:"airy"}
+  ]},
+  {id:"symbol",txt:"Which symbol moves your heart most?",sub:"Pick the one that gives you a feeling",opts:[
+    {e:"🌸",l:"A blooming flower",s:"Growth, beauty, new beginnings",v:"flower"},
+    {e:"🌙",l:"A crescent moon",s:"Mystery, cycles, quiet power",v:"moon"},
+    {e:"♾️",l:"An infinity loop",s:"Forever, connection, endlessness",v:"infinity"},
+    {e:"⭐",l:"A lone star",s:"Individuality, light, guidance",v:"star"}
+  ]}
+];
+
+let cur=0,ans={};
+
+const profiles={
+  cottagecore:{name:"The Wildflower Dreamer",tagline:"You carry spring wherever you walk.",prose:"You have a rare kind of soul — grounded in beauty, unhurried by the world. People feel safe around you, like finding a sunlit clearing after a long walk. You notice small things others miss: the way light falls through leaves, the smell before rain. That's not ordinary. That's a gift.",traits:[{l:"Essence",v:"Natural beauty",d:"Effortlessly, not forcefully"},{l:"Energy",v:"Nurturing warmth",d:"People bloom near you"},{l:"Strength",v:"Deep intuition",d:"You feel before you think"},{l:"Spirit",v:"Free & rooted",d:"Wild but never lost"}],theme:{bg:"#fdf6ee",c1:"#c8a97a",c2:"#a8c878",c3:"#e8c8a0",anim:"petals"}},
+  ocean:{name:"The Free Spirit",tagline:"You move like water — gentle, and unstoppable.",prose:"There's a rare freedom in you that most people spend their whole lives searching for. You don't need to be understood by everyone — you understand yourself, and that is quietly powerful. You adapt, you flow, you carry depth that surprises even people who think they know you.",traits:[{l:"Essence",v:"Boundless depth",d:"Still waters run deep"},{l:"Energy",v:"Calm strength",d:"Unshakeable when it matters"},{l:"Strength",v:"Emotional wisdom",d:"You hold space for others"},{l:"Spirit",v:"Eternal wanderer",d:"Home is wherever you breathe"}],theme:{bg:"#eef5ff",c1:"#6aaedf",c2:"#4a7ab8",c3:"#a0c8f0",anim:"waves"}},
+  dark_academia:{name:"The Mysterious Scholar",tagline:"Intelligence is your most beautiful feature.",prose:"You see the world in layers — what's said and what's meant, what's shown and what's hidden. You are drawn to depth in people, in ideas, in everything. That mind of yours is extraordinary. Not everyone can handle the sheer richness of a person like you, and that's perfectly fine.",traits:[{l:"Essence",v:"Quiet brilliance",d:"Depth in every glance"},{l:"Energy",v:"Intense & focused",d:"When you care, you truly care"},{l:"Strength",v:"Perceptive",d:"You see what others miss"},{l:"Spirit",v:"Old soul",d:"Wise beyond your years"}],theme:{bg:"#f5f0e8",c1:"#8b7355",c2:"#5a4a35",c3:"#c8b890",anim:"stars"}},
+  celestial:{name:"The Cosmic Wanderer",tagline:"You were made from stardust, and it shows.",prose:"There is something genuinely otherworldly about you — the way you think, dream, and see beauty in places others walk straight past. You carry wonder the way some people carry worry. That lightness, that curiosity, that magic? It is one of the most rare and precious things a person can have.",traits:[{l:"Essence",v:"Ethereal wonder",d:"You make magic feel real"},{l:"Energy",v:"Dreamy & luminous",d:"You light up rooms quietly"},{l:"Strength",v:"Visionary",d:"You imagine what could be"},{l:"Spirit",v:"Infinite curiosity",d:"Always reaching for more"}],theme:{bg:"#f2eeff",c1:"#a07bd8",c2:"#7a55b8",c3:"#c8a8f0",anim:"stars"}}
+};
+
+function getProfile(){return profiles[ans.vibe]||profiles.cottagecore}
+
+function render(){
+  const area=document.getElementById('qa');
+  area.innerHTML='';
+  if(cur>=Qs.length){showResult();return}
+  const q=Qs[cur];
+  const pct=Math.round((cur/Qs.length)*100);
+  document.getElementById('plbl').textContent=`Question ${cur+1} of ${Qs.length}`;
+  document.getElementById('ppct').textContent=pct+'%';
+  document.getElementById('pf').style.width=pct+'%';
+  const card=document.createElement('div');
+  card.className='card fade';
+  let opts='';
+  q.opts.forEach(o=>{
+    const s=ans[q.id]===o.v?'sel':'';
+    opts+=`<button class="opt ${s}" onclick="pick('${q.id}','${o.v}',this)"><span class="oe">${o.e}</span><span class="ol">${o.l}</span><span class="os">${o.s}</span></button>`;
+  });
+  const first=cur===0,last=cur===Qs.length-1,has=!!ans[q.id];
+  card.innerHTML=`<div class="qnum">Question ${cur+1}</div><div class="qtxt">${q.txt}</div><div class="qsub">${q.sub}</div><div class="opts">${opts}</div><div class="nav"><button class="nbtn bk" onclick="back()" style="${first?'visibility:hidden':''}">← Back</button><button class="nbtn nx" id="nb" onclick="next()" ${has?'':'disabled'}>${last?'Reveal my soul ✦':'Next →'}</button></div>`;
+  area.appendChild(card);
+}
+
+function pick(id,v,btn){
+  ans[id]=v;
+  btn.closest('.opts').querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('nb').disabled=false;
+}
+function next(){if(!ans[Qs[cur].id])return;cur++;render();window.scrollTo({top:0,behavior:'smooth'})}
+function back(){if(cur>0){cur--;render()}}
+
+function showResult(){
+  document.getElementById('pw').style.display='none';
+  showReview();
+}
+
+function showReview(){
+  const area=document.getElementById('qa');
+  const qLabels=[
+    {q:"Your world",id:"vibe"},
+    {q:"Metal tone",id:"metal"},
+    {q:"Gem feeling",id:"stone"},
+    {q:"Jewelry style",id:"band"},
+    {q:"Color palette",id:"color"},
+    {q:"Shining moment",id:"moment"},
+    {q:"Favorite texture",id:"texture"},
+    {q:"Meaningful symbol",id:"symbol"}
+  ];
+  let rows='';
+  qLabels.forEach((ql,i)=>{
+    const chosen=Qs.find(q=>q.id===ql.id);
+    const picked=chosen&&chosen.opts.find(o=>o.v===ans[ql.id]);
+    if(!picked)return;
+    rows+=`<div class="rev-row"><span class="rev-num">Q${i+1}</span><span class="rev-q">${ql.q}</span><span class="rev-a"><span class="rev-e">${picked.e}</span>${picked.l}</span></div>`;
+  });
+  area.innerHTML=`<div class="rev-wrap fade"><div class="rev-card">
+    <div style="font-size:28px;margin-bottom:.8rem">✦</div>
+    <h2>Your choices</h2>
+    <div class="rev-sub">Here's a summary of everything you picked — take a screenshot to remember your results!</div>
+    <div class="rev-list">${rows}</div>
+    <div class="rev-note">These 8 answers paint a picture of who you truly are. Your result is ready whenever you are ✨</div>
+    <div><button class="rev-back" onclick="goBackToQuiz()">← Edit answers</button><button class="rev-confirm" onclick="showFinalResult()">Show my result ✦</button></div>
+  </div></div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goBackToQuiz(){
+  cur=Qs.length-1;
+  document.getElementById('pw').style.display='block';
+  render();
+}
+
+function showFinalResult(){
+  const area=document.getElementById('qa');
+  const p=getProfile();
+  let thtml='';
+  p.traits.forEach(t=>{thtml+=`<div class="trait"><div class="tlbl">${t.l}</div><div class="tval">${t.v}</div><div class="tdesc">${t.d}</div></div>`});
+  area.innerHTML=`<div class="res-wrap fade"><div class="res-card"><div style="font-size:32px;margin-bottom:.8rem">✦</div><h2>${p.name}</h2><div class="tagline">"${p.tagline}"</div><div class="prose">${p.prose}</div><div class="trait-grid">${thtml}</div><button class="reveal-btn" onclick="showGift()">Show me my gift ✦</button><div id="gift-area"></div></div></div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showGift(){
+  const btn=document.querySelector('.reveal-btn');
+  btn.style.display='none';
+  const p=getProfile();
+  const ga=document.getElementById('gift-area');
+  ga.innerHTML=`<div class="gift-section"><div class="gift-canvas"><canvas id="gc" width="460" height="340"></canvas></div><div class="gift-msg" id="gmsg"></div></div>`;
+  setTimeout(()=>{
+    startAnim(p);
+    document.getElementById('gmsg').innerHTML=getGiftMsg(p.anim);
+  },100);
+}
+
+function getGiftMsg(anim){
+  const msgs={
+    petals:"Just like you — delicate, wild, and full of quiet beauty. Something small and precious is on its way to you, chosen because it mirrors exactly the person you are. 🌸",
+    waves:"Deep like the ocean, free like the tide. A little piece of beauty is being saved just for you — as endless and gentle as you are. 🌊",
+    stars:"You light up the world just by being in it. Something as luminous and rare as you is being held, waiting, just for the right moment. ✨",
+  };
+  return msgs[anim]||msgs.stars;
+}
+
+function startAnim(p){
+  const canvas=document.getElementById('gc');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  canvas.width=460;canvas.height=340;
+  if(p.anim==='petals')animPetals(ctx,canvas,p.theme);
+  else if(p.anim==='waves')animWaves(ctx,canvas,p.theme);
+  else animStars(ctx,canvas,p.theme);
+}
+
+function animPetals(ctx,canvas,theme){
+  const W=canvas.width,H=canvas.height;
+  const petals=[];
+  for(let i=0;i<28;i++){
+    petals.push({
+      x:Math.random()*W,y:Math.random()*H-H,
+      size:8+Math.random()*14,
+      speed:0.6+Math.random()*1.2,
+      drift:(Math.random()-.5)*.8,
+      rot:Math.random()*Math.PI*2,
+      rotSpeed:(Math.random()-.5)*.04,
+      opacity:0.5+Math.random()*.5,
+      hue:5+Math.random()*30
+    });
+  }
+  const stems=[];
+  for(let i=0;i<7;i++){
+    stems.push({x:30+i*(W/7)*1.1,h:60+Math.random()*80,phase:Math.random()*Math.PI*2,buds:Math.floor(2+Math.random()*3)});
+  }
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=theme.bg;ctx.fillRect(0,0,W,H);
+    stems.forEach(s=>{
+      const sway=Math.sin(t*.02+s.phase)*4;
+      ctx.strokeStyle=theme.c2;ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(s.x,H);ctx.quadraticCurveTo(s.x+sway,H-s.h*.5,s.x+sway*1.5,H-s.h);ctx.stroke();
+      for(let b=0;b<s.buds;b++){
+        const by=H-s.h*(b+1)/(s.buds+1);
+        const bx=s.x+sway*(b+1)/(s.buds+1);
+        drawFlower(ctx,bx,by,5+b*2,theme.c1,theme.c3,t+b*1.5);
+      }
+    });
+    petals.forEach(p=>{
+      p.y+=p.speed;p.x+=p.drift+Math.sin(t*.03+p.x*.01)*.4;p.rot+=p.rotSpeed;
+      if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.opacity;
+      ctx.fillStyle=`hsl(${p.hue},70%,80%)`;
+      ctx.beginPath();
+      ctx.ellipse(0,0,p.size*.6,p.size,0,0,Math.PI*2);
+      ctx.fill();ctx.restore();ctx.globalAlpha=1;
+    });
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function drawFlower(ctx,x,y,r,c1,c2,t){
+  const petN=5;
+  for(let i=0;i<petN;i++){
+    const a=(i/petN)*Math.PI*2+t*.015;
+    ctx.fillStyle=c1;ctx.globalAlpha=0.7;
+    ctx.beginPath();
+    ctx.ellipse(x+Math.cos(a)*r*.9,y+Math.sin(a)*r*.9,r*.55,r*.3,a,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.fillStyle=c2;
+  ctx.beginPath();ctx.arc(x,y,r*.38,0,Math.PI*2);ctx.fill();
+}
+
+function animWaves(ctx,canvas,theme){
+  const W=canvas.width,H=canvas.height;
+  let t=0;
+  const bubbles=[];
+  for(let i=0;i<18;i++){
+    bubbles.push({x:Math.random()*W,y:H*.3+Math.random()*H*.6,r:2+Math.random()*6,speed:.3+Math.random()*.7,opacity:.3+Math.random()*.4});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const grad=ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,'#c8e8ff');grad.addColorStop(.5,'#7ab8e8');grad.addColorStop(1,'#3a80c0');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+    for(let layer=0;layer<4;layer++){
+      const amp=18-layer*3,spd=.018-layer*.003,yBase=H*.25+layer*H*.15;
+      ctx.beginPath();ctx.moveTo(0,H);
+      for(let x=0;x<=W;x+=4){
+        const y=yBase+Math.sin((x*.012+t*spd+layer)*Math.PI*2)*amp+Math.sin((x*.008+t*(spd*.7)+layer*1.5)*Math.PI*2)*amp*.5;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+      ctx.fillStyle=`rgba(255,255,255,${.06+layer*.04})`;ctx.fill();
+    }
+    bubbles.forEach(b=>{
+      b.y-=b.speed;if(b.y<H*.1){b.y=H*.9;b.x=Math.random()*W}
+      ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(255,255,255,${b.opacity})`;ctx.lineWidth=1;ctx.stroke();
+    });
+    const sunX=W*.75,sunY=H*.12;
+    const sunGrad=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,60);
+    sunGrad.addColorStop(0,'rgba(255,240,180,.7)');sunGrad.addColorStop(1,'rgba(255,240,180,0)');
+    ctx.fillStyle=sunGrad;ctx.beginPath();ctx.arc(sunX,sunY,60,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(255,240,180,.9)';ctx.beginPath();ctx.arc(sunX,sunY,18,0,Math.PI*2);ctx.fill();
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function animStars(ctx,canvas,theme){
+  const W=canvas.width,H=canvas.height;
+  const stars=[];
+  for(let i=0;i<120;i++){
+    stars.push({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*2,twinkle:Math.random()*Math.PI*2,speed:.02+Math.random()*.04});
+  }
+  const bigStars=[];
+  for(let i=0;i<12;i++){
+    bigStars.push({x:50+Math.random()*(W-100),y:30+Math.random()*(H*.7),r:3+Math.random()*5,pulse:Math.random()*Math.PI*2,speed:.03+Math.random()*.05});
+  }
+  const shoots=[];
+  let nextShoot=60;
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const grad=ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,'#0a0520');grad.addColorStop(.5,'#1a0a38');grad.addColorStop(1,'#2a1050');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+    stars.forEach(s=>{
+      s.twinkle+=s.speed;
+      const alpha=.4+Math.sin(s.twinkle)*.4;
+      ctx.fillStyle=`rgba(255,255,255,${alpha})`;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+    });
+    bigStars.forEach(s=>{
+      s.pulse+=s.speed;
+      const sc=1+Math.sin(s.pulse)*.3;
+      const glowR=s.r*sc*5;
+      const grd=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,glowR);
+      grd.addColorStop(0,`rgba(200,170,255,${.6+Math.sin(s.pulse)*.2})`);
+      grd.addColorStop(1,'rgba(200,170,255,0)');
+      ctx.fillStyle=grd;ctx.beginPath();ctx.arc(s.x,s.y,glowR,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=`rgba(255,248,255,${.8+Math.sin(s.pulse)*.2})`;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r*sc,0,Math.PI*2);ctx.fill();
+      drawStar4(ctx,s.x,s.y,s.r*sc*2.5,s.r*sc*.8,`rgba(255,248,255,${.5+Math.sin(s.pulse)*.2})`);
+    });
+    if(t>nextShoot){
+      shoots.push({x:Math.random()*W*.7+W*.1,y:Math.random()*H*.4,len:60+Math.random()*60,angle:Math.PI*.2+Math.random()*.2,life:0,maxLife:35});
+      nextShoot=t+80+Math.floor(Math.random()*100);
+    }
+    shoots.forEach((s,i)=>{
+      s.life++;
+      const prog=s.life/s.maxLife;
+      const alpha=prog<.5?prog*2:(1-prog)*2;
+      const tx=s.x+Math.cos(s.angle)*s.len*prog;
+      const ty=s.y+Math.sin(s.angle)*s.len*prog;
+      ctx.strokeStyle=`rgba(255,255,220,${alpha*.8})`;
+      ctx.lineWidth=1.5;ctx.beginPath();
+      ctx.moveTo(s.x,s.y);ctx.lineTo(tx,ty);ctx.stroke();
+      if(s.life>=s.maxLife)shoots.splice(i,1);
+    });
+    const moonX=W*.82,moonY=H*.15;
+    ctx.fillStyle='rgba(255,245,200,.95)';
+    ctx.beginPath();ctx.arc(moonX,moonY,30,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(26,10,56,.95)';
+    ctx.beginPath();ctx.arc(moonX+14,moonY-4,26,0,Math.PI*2);ctx.fill();
+    const mGrd=ctx.createRadialGradient(moonX,moonY,0,moonX,moonY,55);
+    mGrd.addColorStop(0,'rgba(255,245,180,.12)');mGrd.addColorStop(1,'rgba(255,245,180,0)');
+    ctx.fillStyle=mGrd;ctx.beginPath();ctx.arc(moonX,moonY,55,0,Math.PI*2);ctx.fill();
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function drawStar4(ctx,x,y,outer,inner,color){
+  ctx.fillStyle=color;ctx.beginPath();
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4-Math.PI/2;
+    const r=i%2===0?outer:inner;
+    i===0?ctx.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r):ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);
+  }
+  ctx.closePath();ctx.fill();
+}
+
+render();
+</script>
